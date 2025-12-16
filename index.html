@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<body>
+
+<input type="number" id="sayi1" placeholder="1. sayı">
+<br><br>
+
+<input type="number" id="sayi2" placeholder="2. sayı">
+<br><br>
+
+<input type="radio" name="islem" value="toplama"> Toplama
+<br>
+
+<input type="radio" name="islem" value="cikarma"> Çıkarma
+<br>
+
+<input type="radio" name="islem" value="carpma"> Çarpma
+<br>
+
+<input type="radio" name="islem" value="bolme"> Bölme
+<br><br>
+
+<button type="button" onclick="hesapla()">Hesapla</button>
+
+<p id="sonuc"></p>
+
+<script>
+function hesapla() {
+    let s1 = Number(document.getElementById("sayi1").value);
+    let s2 = Number(document.getElementById("sayi2").value);
+    let secilen = document.querySelector('input[name="islem"]:checked');
+    let sonuc = document.getElementById("sonuc");
+
+    if (!secilen) {
+        sonuc.innerHTML = "İşlem seçiniz";
+        return;
+    }
+
+    if (secilen.value == "toplama") {
+        sonuc.innerHTML = s1 + s2;
+    }
+    else if (secilen.value == "cikarma") {
+        sonuc.innerHTML = s1 - s2;
+    }
+    else if (secilen.value == "carpma") {
+        sonuc.innerHTML = s1 * s2;
+    }
+    else if (secilen.value == "bolme") {
+        sonuc.innerHTML = s1 / s2;
+    }
+}
+</script>
+
+</body>
+</html>
